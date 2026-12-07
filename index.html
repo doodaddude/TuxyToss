@@ -259,10 +259,12 @@
 
           <div class="snack-stage" aria-label="Interactive snack reaction stage">
             <div class="snack-stage-left">
-              <picture>
-                <source srcset="assets/app-icon.webp" type="image/webp">
-                <img id="tuxy-avatar" src="assets/app-icon.png" alt="Tuxy penguin reaction preview" width="512" height="512" class="tuxy-avatar">
-              </picture>
+              <div class="tuxy-square-box" id="tuxy-square-box">
+                <picture>
+                  <source id="tuxy-avatar-webp" srcset="assets/tuxy-happy.webp" type="image/webp">
+                  <img id="tuxy-avatar" src="assets/tuxy-happy.png" alt="Tuxy penguin in Snack Lab arena box" width="400" height="400" class="tuxy-sprite">
+                </picture>
+              </div>
               <div class="reaction-copy">
                 <strong id="reaction-title">Ready for snacks and bops</strong>
                 <p id="reaction-desc">Tap any treat below to preview how Tuxy reacts inside the Food Box.</p>
@@ -281,6 +283,8 @@
                     data-food="Cotton Candy"
                     data-title="Giant Fluff Boost"
                     data-desc="Tuxy puffs up super-sized while eyes and face lock cleanly into place with heavy, pillowy bounces."
+                    data-img-webp="assets/tuxy-cotton-candy.webp"
+                    data-img-png="assets/tuxy-cotton-candy.png"
                     data-state="is-giant">
               <picture>
                 <source srcset="assets/food-cotton-candy.webp" type="image/webp">
@@ -296,6 +300,8 @@
                     data-food="Sour Lemon"
                     data-title="Tiny Pocket Pucker"
                     data-desc="Whoa, tart! Tuxy shrinks down miniature while keeping a full-size grab hitbox for effortless flinging."
+                    data-img-webp="assets/tuxy-sour-lemon.webp"
+                    data-img-png="assets/tuxy-sour-lemon.png"
                     data-state="is-mini">
               <picture>
                 <source srcset="assets/food-sour-lemon.webp" type="image/webp">
@@ -311,6 +317,8 @@
                     data-food="Hot Chili Pepper"
                     data-title="Spicy Rocket Heat"
                     data-desc="Sizzling chili spice launches Tuxy bouncing skyward with fiery particle bursts and lively sound effects."
+                    data-img-webp="assets/tuxy-hot-chili.webp"
+                    data-img-png="assets/tuxy-hot-chili.png"
                     data-state="is-spicy">
               <picture>
                 <source srcset="assets/food-hot-chili.webp" type="image/webp">
@@ -326,6 +334,8 @@
                     data-food="Espresso Shot"
                     data-title="Arctic Hyper Jitters"
                     data-desc="Tuxy buzzes with high-caffeine chatter, rapid wobble vibration, and extra springy recovery."
+                    data-img-webp="assets/tuxy-espresso.webp"
+                    data-img-png="assets/tuxy-espresso.png"
                     data-state="is-turbo">
               <picture>
                 <source srcset="assets/food-espresso-shot.webp" type="image/webp">
@@ -341,6 +351,8 @@
                     data-food="Golden Fish Treat"
                     data-title="24-Karat Sparkle"
                     data-desc="A gleaming golden treat that showers Tuxy in shimmering stars and celebratory chime audio."
+                    data-img-webp="assets/tuxy-golden-fish.webp"
+                    data-img-png="assets/tuxy-golden-fish.png"
                     data-state="is-golden">
               <picture>
                 <source srcset="assets/food-golden-fish.webp" type="image/webp">
@@ -356,6 +368,8 @@
                     data-food="Rainbow Lollipop"
                     data-title="Prismatic Party"
                     data-desc="Swirls Tuxy through a festive prism aura accompanied by cheerful xylophone chimes."
+                    data-img-webp="assets/tuxy-rainbow-lollipop.webp"
+                    data-img-png="assets/tuxy-rainbow-lollipop.png"
                     data-state="is-prism">
               <picture>
                 <source srcset="assets/food-rainbow-lollipop.webp" type="image/webp">

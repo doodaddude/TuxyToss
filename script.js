@@ -29,6 +29,8 @@
   }
 
   // 2. Interactive TuxyToss Snack Box Lab
+  const tuxyBoxEl = document.getElementById('tuxy-square-box');
+  const avatarWebpEl = document.getElementById('tuxy-avatar-webp');
   const avatarEl = document.getElementById('tuxy-avatar');
   const reactionTitleEl = document.getElementById('reaction-title');
   const reactionDescEl = document.getElementById('reaction-desc');
@@ -38,10 +40,23 @@
 
   const reactionClasses = ['is-giant', 'is-mini', 'is-spicy', 'is-turbo', 'is-golden', 'is-prism'];
 
+  function setTuxyImage(webpPath, pngPath) {
+    if (avatarWebpEl && webpPath) {
+      avatarWebpEl.setAttribute('srcset', webpPath);
+    }
+    if (avatarEl && pngPath) {
+      avatarEl.src = pngPath;
+    }
+  }
+
   function resetSnackStage() {
+    if (tuxyBoxEl) {
+      tuxyBoxEl.classList.remove(...reactionClasses);
+    }
     if (avatarEl) {
       avatarEl.classList.remove(...reactionClasses);
     }
+    setTuxyImage('assets/tuxy-happy.webp', 'assets/tuxy-happy.png');
     snackTiles.forEach((tile) => tile.setAttribute('aria-pressed', 'false'));
     if (reactionTitleEl) {
       reactionTitleEl.textContent = 'Ready for snacks and bops';
@@ -60,9 +75,19 @@
       const title = tile.dataset.title || foodName;
       const desc = tile.dataset.desc || '';
       const stateClass = tile.dataset.state || '';
+      const imgWebp = tile.dataset.imgWebp || 'assets/tuxy-happy.webp';
+      const imgPng = tile.dataset.imgPng || 'assets/tuxy-happy.png';
 
       snackTiles.forEach((other) => other.setAttribute('aria-pressed', String(other === tile)));
 
+      setTuxyImage(imgWebp, imgPng);
+
+      if (tuxyBoxEl) {
+        tuxyBoxEl.classList.remove(...reactionClasses);
+        if (stateClass) {
+          tuxyBoxEl.classList.add(stateClass);
+        }
+      }
       if (avatarEl) {
         avatarEl.classList.remove(...reactionClasses);
         if (stateClass) {
